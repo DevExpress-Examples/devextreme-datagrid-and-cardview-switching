@@ -6,6 +6,6 @@ import Content from '../HomeContent.vue';
 describe('Content', () => {
   it('renders properly', () => {
     const wrapper = mount(Content);
-    expect(wrapper.exists()).toBe(true);
+    expect(wrapper.find('.dx-widget').exists()).toBe(true);
   });
 });

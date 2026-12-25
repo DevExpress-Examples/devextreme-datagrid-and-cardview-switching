@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import DxDataGrid, { DxPager, DxPaging, DxSelection, DxColumnChooser, DxSearchPanel, DxHeaderFilter, DxFilterPanel, DxEditing, DxColumn } from 'devextreme-vue/data-grid';
 import DxCardView from 'devextreme-vue/card-view';
 import { createStore } from 'devextreme-aspnet-data-nojquery';
