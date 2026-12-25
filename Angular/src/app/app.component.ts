@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import * as AspNetData from 'devextreme-aspnet-data-nojquery';
 import { ScreenService } from './screen.service';
 import { DxDataGridModule } from 'devextreme-angular/ui/data-grid';
@@ -6,15 +6,15 @@ import { DxCardViewModule } from 'devextreme-angular';
 
 @Component({
   imports: [DxDataGridModule, DxCardViewModule],
+  providers: [ScreenService],
   selector: 'app-root',
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
   store: AspNetData.CustomStore;
 
-  isSmallScreen = false;
+  isSmallScreen = signal(false);
 
   columns = [{
     dataField: 'OrderID',
@@ -76,7 +76,7 @@ export class AppComponent {
   }
 
   updateComponent(): void {
-    this.isSmallScreen = this.screen.sizes['screen-small'];
+    this.isSmallScreen.set(this.screen.sizes['screen-small']);
   }
 
   onOptionChanged(e: any): void {
