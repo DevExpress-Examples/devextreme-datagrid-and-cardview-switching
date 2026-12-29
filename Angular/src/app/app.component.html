@@ -51,7 +51,9 @@
         "
       >
         @if (column.dataField === "Freight") {
-          <dxo-header-filter [groupInterval]="100"></dxo-header-filter>
+          <dxo-data-grid-header-filter
+            [groupInterval]="100"
+          ></dxo-data-grid-header-filter>
         }
       </dxi-data-grid-column>
     }
@@ -107,7 +109,9 @@
         "
       >
         @if (column.dataField === "Freight") {
-          <dxo-header-filter [groupInterval]="100"></dxo-header-filter>
+          <dxo-card-view-header-filter
+            [groupInterval]="100"
+          ></dxo-card-view-header-filter>
         }
       </dxi-card-view-column>
     }
